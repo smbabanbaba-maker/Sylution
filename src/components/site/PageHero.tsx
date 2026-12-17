@@ -39,7 +39,7 @@ export function PageHero({
         className="pointer-events-none absolute -right-24 top-10 -z-10 h-72 w-72 rounded-full bg-primary/25 blur-[110px] animate-float-slow"
       />
       <div
-        className={`container-x ${compact ? "pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-44" : "pb-20 pt-32 sm:pt-36 lg:pb-32 lg:pt-52"}`}
+        className={`container-x site-page-hero__content ${compact ? "site-page-hero__content--compact" : ""}`}
       >
         <motion.p
           className="eyebrow"

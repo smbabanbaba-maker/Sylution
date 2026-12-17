@@ -27,14 +27,7 @@ const MAIN = [
   { to: "/investors", key: "nav.investors" },
 ] as const;
 
-const PRIMARY: string[] = [
-  "/platforms",
-  "/iot",
-  "/ai",
-  "/electronics",
-  "/products",
-  "/sysmart-agro",
-];
+const PRIMARY: string[] = ["/platforms", "/products", "/training"];
 const HIDDEN_FROM_MORE: string[] = ["/", "/about"];
 
 export function Nav() {
@@ -59,27 +52,38 @@ export function Nav() {
     };
   }, [open]);
 
+  useEffect(() => { setOpen(false); setSolOpen(false); setMoreOpen(false); }, [pathname]);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1280px)");
+    const close = () => { if (media.matches) setOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); setSolOpen(false); setMoreOpen(false); } };
+    media.addEventListener("change", close);
+    window.addEventListener("keydown", onKey);
+    return () => { media.removeEventListener("change", close); window.removeEventListener("keydown", onKey); };
+  }, []);
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled ? "nav-shell" : "nav-transparent",
+        "site-header",
+        scrolled && "site-header--scrolled",
       )}
     >
       <div className="nav-header container-x flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
         <Link
           to="/"
-          className="nav-header__brand group flex shrink-0 items-center gap-3 rounded-full transition-opacity hover:opacity-90"
+          className="nav-header__brand group flex shrink-0 items-center transition-opacity hover:opacity-90"
           onClick={() => setOpen(false)}
         >
           <img
             src={LOGO_SRC}
             alt="SYLUTION LTD"
-            className="h-11 w-24 rounded-md bg-white object-contain p-1 sm:h-12 sm:w-32 lg:h-14 lg:w-36"
+            className="site-brand-logo"
           />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 2xl:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {MAIN.slice(0, 2).map((item) => (
             <NavLink
               key={item.to}
@@ -108,7 +112,7 @@ export function Nav() {
               />
             </Link>
             {solOpen && (
-              <div className="absolute left-1/2 top-full w-[46rem] -translate-x-1/2 pt-3">
+              <div className="absolute left-1/2 top-full w-[min(46rem,70vw)] -translate-x-1/2 pt-3">
                 <div className="grid grid-cols-3 gap-1 rounded-3xl border border-border bg-popover/95 p-3 shadow-luxe backdrop-blur-xl animate-in fade-in-0 zoom-in-95 duration-200">
                   {SOLUTIONS.map((s) => (
                     <Link
@@ -141,6 +145,8 @@ export function Nav() {
           >
             <button
               aria-expanded={moreOpen}
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
               className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
             >
               {t("nav.more")}
@@ -153,7 +159,7 @@ export function Nav() {
             </button>
             {moreOpen && (
               <div className="absolute right-0 top-full w-56 pt-3">
-                <div className="grid gap-1 rounded-3xl border border-border bg-popover/95 p-3 shadow-luxe backdrop-blur-xl animate-in fade-in-0 zoom-in-95 duration-200">
+                <div className="grid max-h-[calc(100dvh-6rem)] overflow-y-auto gap-1 rounded-3xl border border-border bg-popover/95 p-3 shadow-luxe backdrop-blur-xl animate-in fade-in-0 zoom-in-95 duration-200">
                   <Link
                     to="/explore"
                     className="rounded-2xl px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent"
@@ -183,14 +189,15 @@ export function Nav() {
 
           <Link
             to="/contact"
-            className="btn-base btn-primary nav-contact hidden px-5 py-2.5 lg:inline-flex"
+            className="btn-base btn-primary nav-contact hidden px-4 py-2.5 md:inline-flex"
           >
             <Phone className="h-4 w-4" />
             {t("nav.contact")}
           </Link>
 
           <button
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-card/70 backdrop-blur transition-colors hover:bg-accent 2xl:hidden"
+            className="site-nav-menu-button grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-card/70 backdrop-blur transition-colors hover:bg-accent xl:hidden"
+            type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -201,7 +208,7 @@ export function Nav() {
       </div>
 
       {open && (
-        <div className="mobile-menu-surface text-foreground shadow-luxe max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border animate-in fade-in-0 slide-in-from-top-2 duration-300 2xl:hidden">
+        <div className="mobile-menu-surface text-foreground shadow-luxe site-mobile-menu overflow-y-auto overscroll-contain border-t border-border animate-in fade-in-0 slide-in-from-top-2 duration-300 xl:hidden">
           <div className="container-x space-y-1 py-5">
             {[...MAIN, { to: "/contact", key: "nav.contact" } as const].map((item) => {
               const active = isPathActive(pathname, item.to);

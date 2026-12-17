@@ -15,19 +15,19 @@ const SOCIAL_MARKS: Record<string, string> = {
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="footer-shell relative mt-24 overflow-hidden border-t border-border">
+    <footer className="footer-shell relative mt-12 md:mt-20 overflow-hidden border-t border-border">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[46rem] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]"
       />
-      <div className="container-x relative py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="container-x relative py-10 md:py-14">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link to="/" className="flex items-center gap-3">
               <img
                 src={LOGO_SRC}
                 alt="SYLUTION logo"
-                className="h-16 w-36 rounded-md bg-white object-contain p-2"
+                className="site-footer-logo"
               />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">

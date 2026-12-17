@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "SYLUTION" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { name: "theme-color", content: "#F7F7F5" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:site_name", content: "SYLUTION" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
