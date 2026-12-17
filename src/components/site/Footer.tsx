@@ -27,9 +27,8 @@ export function Footer() {
               <img
                 src={LOGO_SRC}
                 alt="SYLUTION logo"
-                className="h-12 w-12 rounded-md object-contain"
+                className="h-16 w-36 rounded-md bg-white object-contain p-2"
               />
-              <span className="font-display text-xl font-extrabold tracking-tight">SYLUTION</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {t("footer.about")}

@@ -60,7 +60,7 @@ export const Route = createFileRoute("/")({
               url: "https://www.sylution.com.ng/",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.sylution.com.ng/brand/sylution-logo-square-dark-red.webp",
+                url: "https://www.sylution.com.ng/brand/sylution-globe-preview.webp",
                 width: 512,
                 height: 512,
               },

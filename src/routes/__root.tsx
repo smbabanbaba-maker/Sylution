@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         property: "og:image",
-        content: "https://www.sylution.com.ng/brand/sylution-logo-square-dark-red.webp",
+        content: "https://www.sylution.com.ng/brand/sylution-globe-preview.webp",
       },
       { property: "og:image:type", content: "image/webp" },
       { property: "og:image:width", content: "512" },
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:alt", content: "Official SYLUTION LTD logo" },
       {
         name: "twitter:image",
-        content: "https://www.sylution.com.ng/brand/sylution-logo-square-dark-red.webp",
+        content: "https://www.sylution.com.ng/brand/sylution-globe-preview.webp",
       },
       { name: "twitter:image:alt", content: "Official SYLUTION LTD logo" },
     ],
@@ -128,7 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://images.unsplash.com" },
       {
         rel: "icon",
-        href: "/brand/sylution-favicon-dark-red.png",
+        href: "/brand/sylution-globe-favicon-48.png",
         type: "image/png",
         sizes: "48x48",
       },
@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "apple-touch-icon",
-        href: "/brand/sylution-apple-touch-icon-dark-red.png",
+        href: "/brand/sylution-globe-apple-touch.png",
         sizes: "180x180",
       },
     ],

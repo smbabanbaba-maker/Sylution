@@ -72,16 +72,11 @@ export function Nav() {
           className="nav-header__brand group flex shrink-0 items-center gap-3 rounded-full transition-opacity hover:opacity-90"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark-shell h-10 w-10 lg:h-12 lg:w-12">
-            <img
-              src={LOGO_SRC}
-              alt="SYLUTION logo"
-              className="h-full w-full rounded-lg object-contain"
-            />
-          </span>
-          <span className="font-display text-base font-extrabold tracking-[0.12em] lg:text-lg">
-            SYLUTION
-          </span>
+          <img
+            src={LOGO_SRC}
+            alt="SYLUTION LTD"
+            className="h-11 w-24 rounded-md bg-white object-contain p-1 sm:h-12 sm:w-32 lg:h-14 lg:w-36"
+          />
         </Link>
 
         <nav className="hidden items-center gap-0.5 2xl:flex">
