@@ -34,8 +34,11 @@ export function HomeHero() {
 
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
-      <div className="container-x home-hero__layout">
-        <div className="home-hero__main">
+      <div className="home-hero__main">
+        <div className="home-hero__visual" aria-hidden="true">
+          <img src="/brand/tech-robotics.jpg" alt="" fetchPriority="high" decoding="async" />
+        </div>
+        <div className="container-x home-hero__layout">
           <div className="home-hero__copy">
             <p className="home-hero__eyebrow"><span aria-hidden="true" />{t("hero.eyebrow")}</p>
             <h1 id="home-hero-title" className="home-hero__title">
@@ -51,24 +54,21 @@ export function HomeHero() {
               </Link>
             </div>
           </div>
-          <div className="home-hero__visual">
-            <img src="/brand/tech-robotics.jpg" alt="Illustrative robotics and electronics development" fetchPriority="high" decoding="async" />
-          </div>
         </div>
-        <div className="home-hero__paths" aria-label={t("hero.paths.heading")}>
-          <h2>{t("hero.paths.heading")}</h2>
-          <div className="home-hero__paths-list">
-            {PATHWAYS.map((pathway) => (
-              <Link key={pathway.id} to={pathway.href} className="home-hero__path">
-                <span className="home-hero__path-icon" aria-hidden="true"><pathway.icon /></span>
-                <span className="home-hero__path-copy">
-                  <strong>{t(pathway.title)}</strong>
-                  <span>{t(pathway.detail)}</span>
-                </span>
-                <ArrowUpRight className="home-hero__path-arrow" aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
+      </div>
+      <div className="container-x home-hero__paths" aria-label={t("hero.paths.heading")}>
+        <h2>{t("hero.paths.heading")}</h2>
+        <div className="home-hero__paths-list">
+          {PATHWAYS.map((pathway) => (
+            <Link key={pathway.id} to={pathway.href} className="home-hero__path">
+              <span className="home-hero__path-icon" aria-hidden="true"><pathway.icon /></span>
+              <span className="home-hero__path-copy">
+                <strong>{t(pathway.title)}</strong>
+                <span>{t(pathway.detail)}</span>
+              </span>
+              <ArrowUpRight className="home-hero__path-arrow" aria-hidden="true" />
+            </Link>
+          ))}
         </div>
       </div>
     </section>
