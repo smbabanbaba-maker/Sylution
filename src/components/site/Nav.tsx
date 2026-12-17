@@ -146,7 +146,7 @@ export function Nav() {
             <button
               aria-expanded={moreOpen}
               type="button"
-              onClick={() => setMoreOpen((v) => !v)}
+              onClick={(event) => setMoreOpen((v) => event.detail === 0 ? !v : true)}
               className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
             >
               {t("nav.more")}
