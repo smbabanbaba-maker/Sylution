@@ -1,14 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, CalendarDays, CheckCircle2, GraduationCap, Hash, Mail, ShieldCheck, XCircle } from "lucide-react";
+import {
+  BadgeCheck,
+  CalendarDays,
+  CheckCircle2,
+  GraduationCap,
+  Hash,
+  Mail,
+  ShieldCheck,
+  XCircle,
+} from "lucide-react";
+import type { ReactNode } from "react";
 import { CONTACT, LOGO_SRC } from "@/lib/site-data";
 
-const CERTIFICATES: Record<string, {
-  certificateNo: string;
-  recipient: string;
-  programme: string;
-  completionDate: string;
-  issuer: string;
-}> = {
+const CERTIFICATES: Record<
+  string,
+  {
+    certificateNo: string;
+    recipient: string;
+    programme: string;
+    completionDate: string;
+    issuer: string;
+  }
+> = {
   "SYL-2026-0203": {
     certificateNo: "SYL/2026/0203",
     recipient: "Asim Usman Dubala",
@@ -69,15 +82,36 @@ function CertificateVerificationPage() {
 
             <div className="p-6 sm:p-9">
               <div className="grid gap-5 sm:grid-cols-2">
-                <Detail icon={<GraduationCap className="h-5 w-5" />} label="Certificate holder" value={certificate.recipient} />
-                <Detail icon={<Hash className="h-5 w-5" />} label="Certificate number" value={certificate.certificateNo} />
-                <Detail icon={<BadgeCheck className="h-5 w-5" />} label="Programme completed" value={certificate.programme} />
-                <Detail icon={<CalendarDays className="h-5 w-5" />} label="Completion date" value={certificate.completionDate} />
+                <Detail
+                  icon={<GraduationCap className="h-5 w-5" />}
+                  label="Certificate holder"
+                  value={certificate.recipient}
+                />
+                <Detail
+                  icon={<Hash className="h-5 w-5" />}
+                  label="Certificate number"
+                  value={certificate.certificateNo}
+                />
+                <Detail
+                  icon={<BadgeCheck className="h-5 w-5" />}
+                  label="Programme completed"
+                  value={certificate.programme}
+                />
+                <Detail
+                  icon={<CalendarDays className="h-5 w-5" />}
+                  label="Completion date"
+                  value={certificate.completionDate}
+                />
               </div>
               <div className="mt-7 border-t border-border pt-6 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Issued by</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Issued by
+                </p>
                 <p className="mt-2 font-display text-lg font-extrabold">{certificate.issuer}</p>
-                <a href={`mailto:${CONTACT.email}`} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                >
                   <Mail className="h-4 w-4" /> {CONTACT.email}
                 </a>
               </div>
@@ -93,7 +127,10 @@ function CertificateVerificationPage() {
               We could not find this certificate number in the SYLUTION verification register. Check the number and try again, or contact SYLUTION using the official email below.
             </p>
             <p className="mt-5 font-semibold">{certificateNo}</p>
-            <a href={`mailto:${CONTACT.email}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+            >
               <Mail className="h-4 w-4" /> {CONTACT.email}
             </a>
           </div>
@@ -112,10 +149,15 @@ function CertificateVerificationPage() {
   );
 }
 
-function Detail({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function Detail({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-4">
-      <div className="flex items-center gap-2 text-primary">{icon}<span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</span></div>
+      <div className="flex items-center gap-2 text-primary">
+        {icon}
+        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          {label}
+        </span>
+      </div>
       <p className="mt-3 break-words font-semibold">{value}</p>
     </div>
   );
